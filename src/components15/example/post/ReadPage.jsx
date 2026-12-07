@@ -14,16 +14,50 @@ import { ModalContext } from '../../context/ModalContext'
 const ReadPage = () => {
     const { setConfirm } = useContext(ModalContext);
     const navi = useNavigate();
+    const email = sessionStorage.getItem('email');
+    const { id } = useParams();
+    const db = getFirestore(app);
+    const [post, setPost] = useState('');
+
+    const getData = async() => {
+        const snapshot = await getDoc(doc(db, 'posts', id));
+        console.log(snapshot.data());
+        setPost(snapshot.data());
+    }
+
+    useEffect(()=>{
+        getData();
+    },[]);
+
+    const onDelete = async() => {
+        if(window.confirm('Do you want to delete?')) {
+            await deleteDoc(doc(db, 'posts', id));
+            navi('/post');
+        }
+    }
+
+    if(!post) return(
+        <h1 className='text-center my-5'>Loading...</h1>
+    )
 
     return (
         <div className='my-5'>
             <h1 className='text-center mb-5'>게시글 정보</h1>
             <Row className='justify-content-center'>
                 <Col md={10} lg={9} xl={8}>
+                {email === post.email && 
                     <div className='text-end mb-2'>
-                        <Button className='px-3 me-2' variant='outline-primary'>수정</Button>
-                        <Button className='px-3' variant='outline-danger'>삭제</Button>
+                        <Button onClick={()=>navi(`/post/update/${id}`)} 
+                            className='px-3 me-2' variant='outline-primary'>수정</Button>
+                        <Button onClick={onDelete} 
+                            className='px-3' variant='outline-danger'>삭제</Button>
                     </div>
+                }
+                <h5>{post.title}</h5>
+                <hr/>
+                <div style={{whiteSpace:'pre-wrap'}}>{post.body}</div>
+                <hr/>
+                <div>Posted on {post.data} by {post.email}</div>
                 </Col>
             </Row>
         </div>

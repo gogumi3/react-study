@@ -31,7 +31,7 @@ const RegisterPage = () => {
             title,
             body,
             email:sessionStorage.getItem('email'),
-            date:moment(new Date()).format('YYYY-MM-DD HH:mm:ss')
+            data:moment(new Date()).format('YYYY-MM-DD HH:mm:ss')
         };
         await addDoc(collection(db, 'posts'), data);
         navi('/post');

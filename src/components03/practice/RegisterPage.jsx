@@ -58,7 +58,7 @@ const RegisterPage = () => {
 
     // 상품 삭제
     const onDelete = (id) => {
-        if(window.confirm('${id}번 상품을 삭제?')) {
+        if(window.confirm(`${id}번 상품을 삭제?`)) {
             setProducts(products.filter(p=>p.id !== id));
         }
     }

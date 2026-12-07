@@ -25,7 +25,7 @@ const ListPage = () => {
     }
 
     const callAPI = () => {
-        const q=query(collection(db, 'posts'), orderBy('date', 'desc'));
+        const q=query(collection(db, 'posts'), orderBy('data', 'desc'));
         onSnapshot(q, snapshot=>{
             const rows=[];
             snapshot.docs.forEach((row,index)=>{
@@ -66,9 +66,11 @@ const ListPage = () => {
                     {posts.map(post=>
                         <tr key={post.id}>
                             <td>{post.index+1}</td>
-                            <td>{post.title}</td>
+                            <td>
+                                <Link to={`/post/${post.id}`}>{post.title}</Link>
+                            </td>
                             <td>{post.email}</td>
-                            <td>{post.date}</td>
+                            <td>{post.data}</td>
                         </tr>
                     )}
                 </tbody>

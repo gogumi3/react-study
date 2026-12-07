@@ -33,7 +33,7 @@ const InfoPage = () => {
             <input onKeyDown={onKeyDown} 
                 onChange={(e)=>setAge(e.target.value)} 
                 value={age}
-                placeholder='나이' type='number' setp={1}/><br/>
+                placeholder='나이' type='number' step={1}/><br/>
             <button onClick={onClickRegister}>등록</button>
         </div>
     )

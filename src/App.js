@@ -1,14 +1,13 @@
 import './App.css';
-import Component from './components03/practice/InfoPage'
+import Component from './components16/practice/MainRouter';
 
 
-const App = ()=> {
+const App = () => {
     return (
         <div>
-            <Component/>
-           
-         
+            <Component />
         </div>
     );
-}
+};
+
 export default App;

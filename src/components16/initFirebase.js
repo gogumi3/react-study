@@ -8,13 +8,13 @@ import { getAnalytics } from "firebase/analytics";
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
   apiKey: process.env.REACT_APP_FIREBASEKEY,
-  authDomain: "inha-46136.firebaseapp.com",
-  databaseURL: "https://inha-46136-default-rtdb.firebaseio.com",
-  projectId: "inha-46136",
-  storageBucket: "inha-46136.firebasestorage.app",
-  messagingSenderId: "533804388879",
-  appId: "1:533804388879:web:c8bfc7513927d87d46897a",
-  measurementId: "G-C1PWWJV0PQ"
+  authDomain: "inhac-baf80.firebaseapp.com",
+  databaseURL: "https://inhac-baf80-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "inhac-baf80",
+  storageBucket: "inhac-baf80.firebasestorage.app",
+  messagingSenderId: "63966311432",
+  appId: "1:63966311432:web:bef38ce3e67bf91d50cdbd",
+  measurementId: "G-PQBSRZMQ71"
 };
 
 // Initialize Firebase

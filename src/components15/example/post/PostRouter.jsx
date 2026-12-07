@@ -10,6 +10,8 @@ const PostRouter = () => {
         <Routes>
             <Route path='/' element={<ListPage/>}/>
             <Route path='/register' element={<RegisterPage/>}/>
+            <Route path='/:id' element={<ReadPage/>}/>
+            <Route path='/update/:id' element={<UpdatePage/>}/>
         </Routes>
     )
 }

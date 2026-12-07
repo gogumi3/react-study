@@ -10,21 +10,45 @@ const LayoutPage = () => {
     const [posts, setPosts] = useState([]);
     const [page, setPage] = useState(1);
     const lastRef = useRef(1);
-    const size=12;
-    
-    const callAPI = async() => {
-        const url = 'https://jsonplaceholder.typicode.com/posts';
-        const res = await axios.get(url);
-        const start = (page-1) * size + 1;
-        const end = page * size; 
-        const data = res.data.filter(post=>post.id>=start && post.id<=end);
-        setPosts(data);
-        lastRef.current=Math.ceil(res.data.length/size);
-    }
+    const size = 12;
 
+    const callAPI = async () => { // 해당 페이지 데이터 12개를 가져와서 posts에 넣어주는 함수
+        const url = 'https://jsonplaceholder.typicode.com/posts';
+        const res = await axios.get(url); // await 다시 확인하기
+        console.log(res);
+        const start = (page - 1) * size + 1;
+        const end = page * size;
+        const data = res.data.filter(post => post.id >= start && post.id <= end);
+        setPosts(data);
+        lastRef.current = Math.ceil(res.data.length / size); // 마지막 페이지
+    }
+    useEffect(() => {
+        callAPI();
+    }, [page]);
     return (
         <div>
-            <h1>게시글</h1>
+            <h1 className='text-center mx-5 px-5' // m-5 바깥의 margin을 줄때
+            >게시글</h1>
+            <Row>
+                {posts.map(post =>
+                    <Col xs={6} md={4} lg={3}
+                        key={post.id} className='mb-3'>
+                        <Card>
+                            <Card.Body>
+                                <div className='body'>
+                                    {post.body}
+                                </div>
+                            </Card.Body>
+                            <Card.Footer>
+                                <div className='title text-truncate'>
+                                    {post.id}. {post.title}
+                                </div>
+                            </Card.Footer>
+                        </Card>
+                    </Col>
+                )}
+            </Row>
+            <PageButton page={page} setPage={setPage} last={lastRef.current}/>
         </div>
     )
 }
